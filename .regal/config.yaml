@@ -1,0 +1,42 @@
+# How Regal checks this repository's Rego, in an editor and in
+# `pnpm dist policy lint` alike: Regal's rules, but for these.
+rules:
+  idiomatic:
+    directory-package-mismatch:
+      # The organization's rules go into the packages its services ask, such
+      # as a service's `withheld`, wherever they are kept; and a policy is
+      # named for what it decides, so a heading can be renumbered or moved
+      # without renaming what other policies, the organizations under it and
+      # the services refer to.
+      level: ignore
+  imports:
+    # What the build puts beside the organization's rules, which Regal in an
+    # editor never sees: each module's own policies, and each standard's
+    # package, which the build writes from the documents that fill it.
+    unresolved-import:
+      except-imports:
+        - "data.org.fairgarden.**"
+    # The same; the documents, which a module's own policies read whichever
+    # organization's they are, and which are not here where procedure keeps
+    # them in its database; what Regal's own rules read, in .regal/rules/; and
+    # settings, in a folder named settings, which are JSON Regal does not read.
+    unresolved-reference:
+      except-paths:
+        - "data.org.fairgarden.**"
+        - "data.handbook"
+        - "data.handbook.**"
+        - "data.regal.**"
+        - "data.**.settings"
+        - "data.**.settings.**"
+  custom:
+    # A decision is made from what it is asked, the rules and their settings,
+    # so that each service, and each test, comes to the same one: never from
+    # the network, what the machine it runs on holds, or chance.
+    forbidden-function-call:
+      level: error
+      forbidden-functions:
+        - http.send
+        - net.lookup_ip_addr
+        - opa.runtime
+        - rand.intn
+        - uuid.rfc4122

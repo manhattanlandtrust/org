@@ -8,7 +8,8 @@ apply to can read them in full on the id service's `/policy` page.
 
 Each service brings its own rules, in its own `policies/`:
 
-- `apps/id/policies` — who may see and change an account; what a service may be offered
+- `apps/id/policies` — who may see and change an account; what a service may
+  be offered
 - `apps/members/policies` — who may join; what services learn about a membership
 
 Those rules ask the questions and leave places for ours. Ours go here, in the
@@ -26,8 +27,10 @@ changes for members, and why: that is what reviewers weigh. What is merged is
 what the next deployment runs.
 
 ```bash
-pnpm turbo run test --filter=./policies    # each service's tests, then ours on top
-pnpm turbo run build --filter=./policies   # what the services will run, described
+# Each service's tests, then ours on top.
+pnpm turbo run test --filter=./policies
+# What the services will run, described.
+pnpm turbo run build --filter=./policies
 ```
 
 Building and testing fetch the opa CLI when it is not installed.

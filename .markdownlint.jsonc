@@ -1,0 +1,11 @@
+// How markdownlint checks this repository's Markdown, in an editor and in
+// `pnpm dist policy lint` alike: every rule, but for these.
+{
+  // A policy's comments have the same headings under it as the next one's:
+  // Purpose, Text, Notes. Only headings side by side must differ.
+  "MD024": { "siblings_only": true },
+  // A heading is its words as adopted, on one line: Markdown cannot break
+  // one. Every other line keeps to 80, or runs on only by what has no space
+  // in it, as an address.
+  "MD013": { "headings": false }
+}
