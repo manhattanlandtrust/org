@@ -154,13 +154,15 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/brand/**"
+        "$TURBO_ROOT$/brand/**",
+        "$TURBO_ROOT$/policies/**"
       ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
         "dist/**",
         ".opa/**",
+        ".handbook/**",
         "public/brand/**"
       ],
       "env": [
@@ -179,7 +181,8 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/brand/**"
+        "$TURBO_ROOT$/brand/**",
+        "$TURBO_ROOT$/policies/**"
       ],
       "outputs": [
         ".next/**",
@@ -187,6 +190,7 @@
         "dist/**",
         ".policy/**",
         ".opa/**",
+        ".handbook/**",
         "app/**",
         "pages/**",
         "public/brand/**"
@@ -238,6 +242,23 @@
     "@fairgarden/procedure#build:libs": {
       "dependsOn": [
         "^build:libs"
+      ]
+    },
+    "@fairgarden/core-policies#lint": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/*/policies/**",
+        "$TURBO_ROOT$/packages/*/policies/**",
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/.regal/**",
+        "$TURBO_ROOT$/.markdownlint*"
+      ],
+      "passThroughEnv": [
+        "OPA",
+        "REGAL"
       ]
     }
   }

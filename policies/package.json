@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "fg-dist policy build",
-    "test": "fg-dist policy test"
+    "test": "fg-dist policy test",
+    "lint": "fg-dist policy lint"
   },
   "devDependencies": {
     "@fairgarden/distribution": "^0.1.0-alpha.0",
