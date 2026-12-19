@@ -1,0 +1,37 @@
+# Comments on [4. USE FEE](./page.md)
+
+> [!NOTE]
+> **Not binding.** How a program reads the words, and why.
+> Only the words in [page.md](./page.md) are binding,
+> and where these comments say otherwise, page.md governs.
+
+## The license and its fees
+
+### How it is read
+
+MLT licenses each Member Garden’s land to the garden group that runs it,
+for its members, their guests and the public, as a community garden.
+The group takes the garden as it is. It pays MLT $10 when it signs the license,
+and at least $50 a year in membership fees, by May 31.
+A license lasts 2 years, to the end date it names, and may be renewed:
+a group offered a renewal is sent the new license at least 60 days before the
+old one ends.
+
+### Purpose
+
+A garden group looks after land MLT owns and keeps it public.
+The license says so, and the fees help MLT keep the land protected and insured.
+
+### Text
+
+MLT licenses each Member Garden’s land to the garden group that runs it,
+for its members, their guests and the public, as a community garden.
+The group takes the garden as it is. It pays MLT {signing-fee}
+when it signs the license, and at least {annual-fee} a year in membership fees,
+by May 31. A license lasts {years}, to the end date it names,
+and may be renewed: a group offered a renewal is sent the new license at least
+{renewal-notice} before the old one ends.
+
+### Notes
+
+From the Garden License Agreement, sections 1, 2, 4 and 5.

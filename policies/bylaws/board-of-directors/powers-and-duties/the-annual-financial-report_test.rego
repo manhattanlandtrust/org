@@ -1,0 +1,169 @@
+# The examples of The annual financial report, as tests:
+# opa test shows whether the rules give the answers the organization says
+# they should.
+package handbook.mlt.tests["the-annual-financial-report_test"]
+
+import data.handbook.mlt.policies["the-annual-financial-report"] as policy
+import rego.v1
+
+# Example: Certified by an accountant, covering a year
+# that ended two months before
+# The President and Treasurer, or a majority of the Directors, verified it,
+# or an accountant certified it, it was presented at the Board’s annual meeting
+# and the Annual Membership Meeting, it shows the assets and liabilities,
+# how they changed, the revenues, and the expenses, both general and restricted,
+# and the time between the end of the twelve months it covers
+# and the meeting is 2 months.
+# The answer should be yes.
+
+# METADATA
+# title: "Certified by an accountant, covering a year that ended two months before"
+# custom:
+#   example:
+#     id: "all-well"
+#     title: "Certified by an accountant, covering a year
+#       that ended two months before"
+#     facts:
+#       "verified-or-certified": true
+#       "presented-at-annual-meetings": true
+#       complete: true
+#       "months-since-period-end": 2
+#     expect: {allow: true}
+test_all_well if {
+	answer := policy.decision with input as {"facts": {
+		"verified-or-certified": true,
+		"presented-at-annual-meetings": true,
+		"complete": true,
+		"months-since-period-end": 2,
+	}}
+	answer.allow == true
+}
+
+# Example: Nobody signed off on it
+# Nobody verified or certified it, it was presented at the Board’s annual
+# meeting and the Annual Membership Meeting, it shows the assets
+# and liabilities, how they changed, the revenues, and the expenses,
+# both general and restricted, and the time between the end of the twelve months
+# it covers and the meeting is 2 months.
+# The answer should be no, because of (a).
+
+# METADATA
+# title: "Nobody signed off on it"
+# custom:
+#   example:
+#     id: "not-verified"
+#     title: "Nobody signed off on it"
+#     facts:
+#       "verified-or-certified": false
+#       "presented-at-annual-meetings": true
+#       complete: true
+#       "months-since-period-end": 2
+#     expect: {allow: false, because: ["verified"]}
+test_not_verified if {
+	answer := policy.decision with input as {"facts": {
+		"verified-or-certified": false,
+		"presented-at-annual-meetings": true,
+		"complete": true,
+		"months-since-period-end": 2,
+	}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"verified"}
+}
+
+# Example: Only shown to the Board
+# The President and Treasurer, or a majority of the Directors, verified it,
+# or an accountant certified it, it was not presented at both annual meetings,
+# it shows the assets and liabilities, how they changed, the revenues,
+# and the expenses, both general and restricted, and the time between the end of
+# the twelve months it covers and the meeting is 2 months.
+# The answer should be no, because of (b).
+
+# METADATA
+# title: "Only shown to the Board"
+# custom:
+#   example:
+#     id: "not-presented"
+#     title: "Only shown to the Board"
+#     facts:
+#       "verified-or-certified": true
+#       "presented-at-annual-meetings": false
+#       complete: true
+#       "months-since-period-end": 2
+#     expect: {allow: false, because: ["presented"]}
+test_not_presented if {
+	answer := policy.decision with input as {"facts": {
+		"verified-or-certified": true,
+		"presented-at-annual-meetings": false,
+		"complete": true,
+		"months-since-period-end": 2,
+	}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"presented"}
+}
+
+# Example: It leaves out the restricted funds
+# The President and Treasurer, or a majority of the Directors, verified it,
+# or an accountant certified it, it was presented at the Board’s annual meeting
+# and the Annual Membership Meeting, something it has to show is missing,
+# and the time between the end of the twelve months it covers
+# and the meeting is 2 months.
+# The answer should be no, because of (c).
+
+# METADATA
+# title: "It leaves out the restricted funds"
+# custom:
+#   example:
+#     id: "not-complete"
+#     title: "It leaves out the restricted funds"
+#     facts:
+#       "verified-or-certified": true
+#       "presented-at-annual-meetings": true
+#       complete: false
+#       "months-since-period-end": 2
+#     expect: {allow: false, because: ["complete"]}
+test_not_complete if {
+	answer := policy.decision with input as {"facts": {
+		"verified-or-certified": true,
+		"presented-at-annual-meetings": true,
+		"complete": false,
+		"months-since-period-end": 2,
+	}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"complete"}
+}
+
+# Example: It covers a year that ended nine months before
+# The President and Treasurer, or a majority of the Directors, verified it,
+# or an accountant certified it, it was presented at the Board’s annual meeting
+# and the Annual Membership Meeting, it shows the assets and liabilities,
+# how they changed, the revenues, and the expenses, both general and restricted,
+# and the time between the end of the twelve months it covers
+# and the meeting is 9 months.
+# The answer should be no, because of (d).
+
+# METADATA
+# title: "It covers a year that ended nine months before"
+# custom:
+#   example:
+#     id: "not-recent"
+#     title: "It covers a year that ended nine months before"
+#     facts:
+#       "verified-or-certified": true
+#       "presented-at-annual-meetings": true
+#       complete: true
+#       "months-since-period-end": 9
+#     expect: {allow: false, because: ["recent"]}
+test_not_recent if {
+	answer := policy.decision with input as {"facts": {
+		"verified-or-certified": true,
+		"presented-at-annual-meetings": true,
+		"complete": true,
+		"months-since-period-end": 9,
+	}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"recent"}
+}

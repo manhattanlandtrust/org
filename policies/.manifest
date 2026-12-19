@@ -1,7 +1,11 @@
 {
-  "roots": ["fairgarden"],
+  "roots": [
+    "fairgarden",
+    "org",
+    "handbook/mlt"
+  ],
   "metadata": {
-    "organization": "FairGarden",
-    "source": "https://github.com/fairgarden/core/tree/main/policies"
+    "organization": "The Manhattan Land Trust",
+    "source": "https://github.com/manhattanlandtrust/org/tree/main/policies"
   }
 }
