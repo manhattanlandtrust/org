@@ -8,60 +8,60 @@ import data.org.fairgarden.events.policies.permits as standard
 import data.org.fairgarden.membership.policies["member-agreement"] as agreement
 import rego.v1
 
-# Example: A street festival asked for 150 days ahead, approved,
+# Example: A street festival asked for 45 days ahead, approved,
 # with its insurance sent to MLT
 # The group asked MLT’s Garden Operations Committee in writing,
-# the time between asking and the event is 150 days,
+# the time between asking and the event is 45 days,
 # the Garden Operations Committee approved it, and MLT has a copy of any extra
 # insurance the group got for it.
 # The answer should be yes.
 
 # METADATA
-# title: "A street festival asked for 150 days ahead, approved, with its insurance sent to MLT"
+# title: "A street festival asked for 45 days ahead, approved, with its insurance sent to MLT"
 # custom:
 #   example:
 #     id: "a-festival"
-#     title: "A street festival asked for 150 days ahead, approved,
+#     title: "A street festival asked for 45 days ahead, approved,
 #       with its insurance sent to MLT"
 #     facts:
 #       "asked-in-writing": true
-#       "days-ahead": 150
+#       "days-ahead": 45
 #       "committee-approved": true
 #       "insurance-shared": true
 #     expect: {allow: true}
 test_a_festival if {
 	answer := policy.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 150,
+		"days-ahead": 45,
 		"committee-approved": true,
 		"insurance-shared": true,
 	}}
 	answer.allow == true
 }
 
-# Example: Asked for 60 days ahead
+# Example: Asked for 20 days ahead
 # The group asked MLT’s Garden Operations Committee in writing,
-# the time between asking and the event is 60 days,
+# the time between asking and the event is 20 days,
 # the Garden Operations Committee approved it, and MLT has a copy of any extra
 # insurance the group got for it.
 # The answer should be no, because of (b).
 
 # METADATA
-# title: "Asked for 60 days ahead"
+# title: "Asked for 20 days ahead"
 # custom:
 #   example:
 #     id: "too-late"
-#     title: "Asked for 60 days ahead"
+#     title: "Asked for 20 days ahead"
 #     facts:
 #       "asked-in-writing": true
-#       "days-ahead": 60
+#       "days-ahead": 20
 #       "committee-approved": true
 #       "insurance-shared": true
 #     expect: {allow: false, because: ["in-time"]}
 test_too_late if {
 	answer := policy.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 60,
+		"days-ahead": 20,
 		"committee-approved": true,
 		"insurance-shared": true,
 	}}
@@ -72,7 +72,7 @@ test_too_late if {
 
 # Example: Asked in time, and still waiting to hear
 # The group asked MLT’s Garden Operations Committee in writing,
-# the time between asking and the event is 130 days,
+# the time between asking and the event is 40 days,
 # the Garden Operations Committee has not approved it,
 # and MLT has a copy of any extra insurance the group got for it.
 # The answer should be no, because of (c).
@@ -85,14 +85,14 @@ test_too_late if {
 #     title: "Asked in time, and still waiting to hear"
 #     facts:
 #       "asked-in-writing": true
-#       "days-ahead": 130
+#       "days-ahead": 40
 #       "committee-approved": false
 #       "insurance-shared": true
 #     expect: {allow: false, because: ["approved"]}
 test_not_yet if {
 	answer := policy.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 130,
+		"days-ahead": 40,
 		"committee-approved": false,
 		"insurance-shared": true,
 	}}
@@ -101,13 +101,13 @@ test_not_yet if {
 	object.keys(answer.reasons) == {"approved"}
 }
 
-# What it allows in "A street festival asked for 150 days ahead, approved,
+# What it allows in "A street festival asked for 45 days ahead, approved,
 # with its insurance sent to MLT", nothing these documents follow refuses
 # outright in the standard it answers.
 test_a_festival_nothing_beneath_refuses if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 150,
+		"days-ahead": 45,
 		"committee-approved": true,
 		"insurance-shared": true,
 	}}]
@@ -116,12 +116,12 @@ test_a_festival_nothing_beneath_refuses if {
 	}
 }
 
-# What it refuses in "Asked for 60 days ahead", the standard it answers still
+# What it refuses in "Asked for 20 days ahead", the standard it answers still
 # refuses, whatever an organization that follows these documents adds.
 test_too_late_stands if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 60,
+		"days-ahead": 20,
 		"committee-approved": true,
 		"insurance-shared": true,
 	}}]
@@ -136,7 +136,7 @@ test_too_late_stands if {
 test_not_yet_stands if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 130,
+		"days-ahead": 40,
 		"committee-approved": false,
 		"insurance-shared": true,
 	}}]
@@ -145,12 +145,12 @@ test_not_yet_stands if {
 	}
 }
 
-# What it refuses in "Asked for 60 days ahead", the agreement it is a clause of
+# What it refuses in "Asked for 20 days ahead", the agreement it is a clause of
 # still refuses, whatever an organization that follows these documents adds.
 test_too_late_stands_in_the_agreement if {
 	answers := [answer | answer := agreement.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 60,
+		"days-ahead": 20,
 		"committee-approved": true,
 		"insurance-shared": true,
 		"clause": "events.fairgarden.org/policies/permits",
@@ -166,7 +166,7 @@ test_too_late_stands_in_the_agreement if {
 test_not_yet_stands_in_the_agreement if {
 	answers := [answer | answer := agreement.decision with input as {"facts": {
 		"asked-in-writing": true,
-		"days-ahead": 130,
+		"days-ahead": 40,
 		"committee-approved": false,
 		"insurance-shared": true,
 		"clause": "events.fairgarden.org/policies/permits",

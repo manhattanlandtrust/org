@@ -26,7 +26,7 @@ or the MLT Membership Body may decide to hear
 and consider the merits of the grievance and decide what, if any,
 action should be taken.
 
-If the Board of Directors or MLT Membership Body will hear the grievance,
+If the Board of Directors or MLT Membership Body hears the grievance,
 the notice for the meeting of the Board or the MLT Membership Body
 will inform about the grievance
 and identify the GARDEN GROUP that brought the grievance.

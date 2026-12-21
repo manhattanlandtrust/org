@@ -4,7 +4,7 @@
 
 If the Agreement is terminated
 with or without written notice to the GARDEN GROUP,
-or if the Agreement is temporarily suspended then the GARDEN GROUP,
+or if the Agreement is suspended then the GARDEN GROUP,
 if it has not already done so, must leave the Garden
 and provide the Executive Director of the MLT
 (or an officer of the MLT Board of Directors)

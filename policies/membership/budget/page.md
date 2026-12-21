@@ -10,4 +10,4 @@
 
 ## Policies
 
-1. [P\&P § 2.1: 2024/2025 MLT Draft Budget](./the-budget/page.md)
+1. [P\&P § 2.1: 2026/2027 MLT - Budget](./the-budget/page.md)

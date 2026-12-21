@@ -24,7 +24,7 @@
 #       - id: "annual-fee"
 #         label: "The least a group pays each year"
 #         type: "money"
-#         value: 50
+#         value: 100
 #       - id: "years"
 #         label: "How long a license lasts"
 #         type: "number"
@@ -47,7 +47,7 @@ import rego.v1
 #   MLT licenses each Member Garden’s land to the garden group that runs it,
 #   for its members, their guests and the public, as a community garden.
 #   The group takes the garden as it is. It pays MLT $10
-#   when it signs the license, and at least $50 a year in membership fees,
+#   when it signs the license, and at least $100 a year in membership fees,
 #   by May 31. A license lasts 2 years, to the end date it names,
 #   and may be renewed: a group offered a renewal is sent the new license at
 #   least 60 days before the old one ends.
@@ -74,7 +74,7 @@ decision := {"statement": statement, "terms": terms}
 #   MLT licenses each Member Garden’s land to the garden group that runs it,
 #   for its members, their guests and the public, as a community garden.
 #   The group takes the garden as it is. It pays MLT $10
-#   when it signs the license, and at least $50 a year in membership fees,
+#   when it signs the license, and at least $100 a year in membership fees,
 #   by May 31. A license lasts 2 years, to the end date it names,
 #   and may be renewed: a group offered a renewal is sent the new license at
 #   least 60 days before the old one ends.
@@ -85,7 +85,7 @@ terms := {
 	# What a group pays when it signs
 	"signing-fee": 10,
 	# The least a group pays each year
-	"annual-fee": 50,
+	"annual-fee": 100,
 	# How long a license lasts
 	"years": 2,
 	# How long before the end a renewal is sent

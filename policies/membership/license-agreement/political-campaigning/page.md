@@ -9,13 +9,13 @@ MLT can receive tax-deductible grants and contributions from foundations,
 corporations, individuals, etc., to pay for its charitable
 and educational activities and related expenses,
 including land trust staff and Garden improvements.
-The MLT can also apply for and receive exemption
+The MLT can also apply for and receive an exemption
 from paying property taxes on the Gardens,
 sales tax on related purchases, etc.
 
 To maintain its IRS tax-exempt status,
-MLT and the Member Gardens in the Manhattan
-must comply with a number of important IRS restrictions
+MLT and the Member Gardens in Manhattan
+must comply with several important IRS restrictions
 regarding political campaigning.
 The GARDEN GROUP, serving as the manager of the MLT Member Garden,
 agrees to the following restrictions:
@@ -27,7 +27,7 @@ and its individual gardeners in their capacity as members of the GARDEN GROUP.
 The GARDEN GROUP and its members cannot make statements supporting
 or opposing candidates in MLT literature, on MLT websites,
 or by publishing or distributing any separate statements supporting
-or opposing candidates while identified in connection to MLT;
+or opposing candidates while identified in connection to MLT.
 
 (B) The GARDEN GROUP cannot donate money to or raise money for candidates:
 
@@ -37,7 +37,7 @@ or oppose any candidates:
 (1) The GARDEN GROUP cannot hold campaign rallies
     or meetings of any kind on the Garden property
     to support or oppose a candidate.
-    This includes the sidewalk adjacent to the Garden;
+    This includes the sidewalk adjacent to the Garden.
 
 (2) The GARDEN GROUP cannot post anywhere on the Garden property
     campaign signs or informational literature or meeting notices
@@ -47,9 +47,9 @@ or oppose any candidates:
     and
 
 (3) The GARDEN GROUP cannot use MLT monies or funds raised by the GARDEN GROUP
-    to support or oppose a candidate or to make a donation to a candidate.
+    to support or oppose a candidate or to donate to a candidate.
     No items in the Garden purchased with MLT funds
-    or GARDEN GROUP funds can be used to support or oppose a candidate;
+    or GARDEN GROUP funds can be used to support or oppose a candidate.
 
 (D) Gardeners of the GARDEN GROUP are free to support
 or oppose candidates in their individual capacity,

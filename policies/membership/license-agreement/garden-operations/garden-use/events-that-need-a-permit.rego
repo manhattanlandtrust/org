@@ -46,9 +46,8 @@
 #       - id: "in-time"
 #         condition:
 #           match: "all"
-#           tests:
-#             - {fact: "days-ahead", compare: "at-least", to: {number: 120}}
-#         reason: "Ask at least 120 days before the event."
+#           tests: [{fact: "days-ahead", compare: "at-least", to: {number: 30}}]
+#         reason: "Ask at least 30 days before the event."
 #       - id: "approved"
 #         condition:
 #           match: "all"
@@ -75,7 +74,7 @@ import rego.v1
 #
 #   (a) the group asked MLT’s Garden Operations Committee in writing;
 #
-#   (b) the time between asking and the event is at least 120 days;
+#   (b) the time between asking and the event is at least 30 days;
 #
 #   (c) the Garden Operations Committee approved it;
 #
@@ -142,8 +141,8 @@ allow if {
 # (a) the group asked MLT’s Garden Operations Committee in writing
 met contains "in-writing" if facts["asked-in-writing"] == true
 
-# (b) the time between asking and the event is at least 120 days
-met contains "in-time" if facts["days-ahead"] >= 120
+# (b) the time between asking and the event is at least 30 days
+met contains "in-time" if facts["days-ahead"] >= 30
 
 # (c) the Garden Operations Committee approved it
 met contains "approved" if facts["committee-approved"] == true
@@ -167,7 +166,7 @@ reasons[id] := reason_words[id] if some id in failing
 # custom:
 #   reason_words:
 #     "in-writing": "Ask MLT’s Garden Operations Committee in writing."
-#     "in-time": "Ask at least 120 days before the event."
+#     "in-time": "Ask at least 30 days before the event."
 #     approved: "The Garden Operations Committee has to approve it before the
 #       group gets its permits."
 #     insurance: "Give MLT a copy of any extra insurance you got for it."

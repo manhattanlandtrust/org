@@ -11,7 +11,7 @@ the GARDEN GROUP hereby agrees to the following:
 
 (A) Active Participation in leading and managing the MLT
 by attending and taking part in Membership Body Meetings
-(which is an meeting amongst MTL Member Gardens),
+(which is a meeting amongst MTL Member Gardens),
 Committee and other MLT meetings
 (this means recognizing and sharing in this responsibility
 with other Member Gardens); and

@@ -6,7 +6,7 @@ All correspondence regarding this Agreement
 (except for written notices about violations, cure periods,
 and termination of this Agreement
 which must be sent by certified mail, return receipt)
-is to be sent by regular, first class mail or email
+is to be sent by regular, first-class mail or email
 to the contact persons and addresses listed below.
 The GARDEN GROUP will promptly notify MLT of any change in the contact persons,
 address, telephone number, or any change of locks to the garden.
