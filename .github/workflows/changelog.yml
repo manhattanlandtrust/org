@@ -19,6 +19,8 @@ permissions:
 jobs:
   changelog:
     name: Changelog entry
+    # Not in a fork: the changelog is this distribution's.
+    if: github.event.repository.fork != true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

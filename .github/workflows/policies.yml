@@ -1,0 +1,65 @@
+name: Policies
+
+# The organization's rules, in policies/: that they are written well, that they
+# do what their examples say on top of every service's, and of any parent's,
+# and that the documents beside them say the same. In a fork as well: an
+# organization that forks this keeps its rules there.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: policies-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policies:
+    name: Lint and test the policies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+          submodules: true # the services' own policies, and those of a parent it follows
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build what checks them
+        run: pnpm exec turbo run build --filter=@fairgarden/policy --filter=@fairgarden/distribution
+
+      - name: Lint
+        run: pnpm run dist policy lint
+
+      - name: Test
+        if: success() || failure()
+        run: pnpm run dist policy test
+
+      # Bylaws, policies and procedures kept as files: one set of them, or one
+      # for each organization it serves. Nothing to check where there are none.
+      - name: Check the documents
+        if: success() || failure()
+        run: |
+          find policies -maxdepth 2 -name organization.rego -not -path '*/node_modules/*' -printf '%h\n' | sort > "$RUNNER_TEMP/documents"
+          failed=0
+          while read -r documents; do
+            echo "::group::$documents"
+            pnpm --filter @fairgarden/procedure run handbook check "$GITHUB_WORKSPACE/$documents" || failed=1
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/documents"
+          exit "$failed"
