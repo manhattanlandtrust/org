@@ -18,7 +18,7 @@ at the Board meeting to have the right to be heard.
 The GARDEN GROUP will have an opportunity to be heard
 before a vote is taken to place the GARDEN GROUP on probation.
 If the Board of Directors votes in favor of probation,
-it will set a reasonable time period in which the GARDEN GROUP must improve
+it will set a reasonable time in which the GARDEN GROUP must improve
 and may decide during probation not to count the Member Garden
 when determining quorum at MLT meetings.
 

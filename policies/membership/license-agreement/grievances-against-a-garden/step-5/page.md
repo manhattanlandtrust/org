@@ -13,7 +13,7 @@ along with loss of right to vote.
 B. Loss of all financial assistance from MLT.
 
 C. Loss of support from the MLT for all grants, materials, supplies, donations,
-technical assistance and garden improvements of any kind
+technical assistance, and garden improvements of any kind
 being provided to the Member Garden from all greening organizations,
 as well as other non-profit, for-profit and government organizations.
 MLT will inform the greening organizations
@@ -21,7 +21,7 @@ that the Member Garden is no longer eligible for such assistance.
 
 D. Other actions as determined by the Board of Directors.
 
-The Board of Directors will send letter to all members in the GARDEN GROUP
+The Board of Directors will send a letter to all members of the GARDEN GROUP
 stating the date, time and place for the next Board of Directors meeting
 at which a vote will be taken on the above issues.
 The GARDEN GROUP should have at least one representative present
@@ -33,9 +33,9 @@ will give the GARDEN GROUP two (2) weeks to improve
 and rectify the situation.
 
 The Board of Directors MAY require the GARDEN GROUP
-to provide MLT a key to all garden gates, storage, water systems, etc.,
+to provide MLT with a key to all garden gates, storage, water systems, etc.,
 in the Garden.
-If the GARDEN GROUP fails to provide the key within reasonable time,
+If the GARDEN GROUP fails to provide the key within a reasonable time,
 a certified letter, return receipt requested,
 will be sent to the GARDEN GROUP chairperson and/or contact person
 stating that MLT will remove and replace existing locks.

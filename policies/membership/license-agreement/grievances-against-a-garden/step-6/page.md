@@ -23,9 +23,9 @@ then the Board of Directors MAY vote to replace the GARDEN GROUP
 by recruiting a new garden group to manage the Garden.
 
 The Board of Directors will send a letter to all Gardeners in the GARDEN GROUP,
-stating the date, time and place for the next Board of Directors meeting
-at which vote will be taken on the above issue.
-The letter will provide rationale for replacing the GARDEN GROUP.
+stating the date, time, and place for the next Board of Directors meeting
+at which a vote will be taken on the above issue.
+The letter will provide a rationale for replacing the GARDEN GROUP.
 All Gardeners may attend the meeting,
 but the GARDEN GROUP should have at least one representative present
 at the Board meeting to have the right to be heard.
@@ -36,10 +36,10 @@ If the Board of Directors votes in favor of replacing the GARDEN GROUP,
 the Board of Directors MAY do the following:
 
 A. Change the locks to the garden gates, storage sheds, water system, etc.,
-and not provide keys to the existing Garden Group;
+and not provide keys to the existing Garden Group.
 
 B. Declare some or all members of the existing Garden Group trespassers,
-forbidding them from entering the Member Garden property;
+forbidding them from entering the Member Garden property.
 
 C. Exclude some or all members of the GARDEN GROUP
 from becoming members of the new garden group; and

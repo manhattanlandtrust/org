@@ -12,7 +12,7 @@ test_its_terms_stand if {
 	answers := [answer | answer := standard.decision with input as {"facts": {}}]
 	every answer in answers {
 		not conflicted(answer)
-		every id, value in {"signing-fee": 10, "annual-fee": 50, "years": 2, "renewal-notice": 60} {
+		every id, value in {"signing-fee": 10, "annual-fee": 100, "years": 2, "renewal-notice": 60} {
 			answer.terms[id] == value
 		}
 	}
@@ -26,7 +26,7 @@ test_its_terms_stand_in_the_agreement if {
 	}}]
 	every answer in answers {
 		not conflicted(answer)
-		every id, value in {"signing-fee": 10, "annual-fee": 50, "years": 2, "renewal-notice": 60} {
+		every id, value in {"signing-fee": 10, "annual-fee": 100, "years": 2, "renewal-notice": 60} {
 			answer.terms[id] == value
 		}
 	}

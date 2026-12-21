@@ -1,11 +1,11 @@
-# Comments on [Policy 2.1: 2024/2025 MLT Draft Budget](./page.md)
+# Comments on [Policy 2.1: 2026/2027 MLT - Budget](./page.md)
 
 > [!NOTE]
 > **Not binding.** How a program reads the words, and why.
 > Only the words in [page.md](./page.md) are binding,
 > and where these comments say otherwise, page.md governs.
 
-## 2024/2025 MLT Draft Budget
+## 2026/2027 MLT - Budget
 
 ### Purpose
 
@@ -33,7 +33,7 @@ Expenses:
 - {garden-improvements-maintenance}
 - {garden-supplies}
 - {grant-matching-funds}
-- {sidewalk-repairs}
+- {infrastructure-repairs}
 - {office-supplies}
 - {postage}
 - {donations}
@@ -46,5 +46,6 @@ Expenses:
 
 ### Notes
 
-The draft totals its revenues at $56,200 and its expenses at $54,750,
-for a projected revenue of $1,450.
+The members adopted it at the 2026 annual meeting.
+It totals its revenues at $46,400 and its expenses at $44,350,
+for a projected revenue of $2,050.

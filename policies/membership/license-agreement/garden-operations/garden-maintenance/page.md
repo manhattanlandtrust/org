@@ -4,11 +4,11 @@
 
 (1) Keeping the entire Garden property clean and safe for public use,
     including maintaining the sidewalks free of trash, debris, snow, ice,
-    and other obstructions to pedestrians;
+    and other obstructions to pedestrians.
 
 (2) Caring for trees, plants, vegetables, herbs, flowers,
     and landscaped areas of the Garden, including watering, cultivating,
-    pruning, fertilizing, etc.;
+    pruning, fertilizing, etc.
 
 (3) Performing necessary maintenance and minor repairs to constructed
     or manufactured items or features in the Garden,

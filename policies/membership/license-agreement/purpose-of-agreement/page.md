@@ -11,12 +11,12 @@ at the time of the signing of this Agreement,
 and MLT makes no representations or warranty of fitness for the property).
 
 The land is preserved as a community garden,
-which serve as a public accessible space
+which serves as a publicly accessible space
 for local gardeners and the public for gardening and recreation.
 The land has received permanent protection, safe from development,
 because it is recognized as a valuable neighborhood resource.
 
-In this way, the land has a unique status
+In this way, the land has a unique status,
 and the GARDEN GROUP has a responsibility in preserving the land’s status.
 Although the land is private property owned by MLT,
 it is nonetheless dedicated for public use.
