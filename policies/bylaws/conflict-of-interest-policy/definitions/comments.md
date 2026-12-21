@@ -12,9 +12,10 @@
 Someone deciding for MLT is free of any interest
 only if all of these are true:
 
-- (a) they have no financial interest in it, unless they hold no such role;
-- (b) they are not related to an elected official,
-      unless they hold no such role.
+- (a) they have no financial interest in it;
+- (b) they are not related to an elected official.
+
+None of this is asked when they hold no such role.
 
 ### Purpose
 
