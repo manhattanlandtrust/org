@@ -86,6 +86,24 @@ test_too_long if {
 	object.keys(answer.reasons) == {"extension"}
 }
 
+# What it allows in "Done in 28 days", nothing these documents follow refuses
+# outright in the standard it answers.
+test_a_month_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {"days-taken": 28, "extended": false}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Done in 40 days, with an approved extension",
+# nothing these documents follow refuses outright in the standard it answers.
+test_extended_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {"days-taken": 40, "extended": true}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Done in 40 days, with no extension",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -133,3 +151,20 @@ test_too_long_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["mlt-grievance-steps-in-time"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

@@ -50,6 +50,18 @@ test_a_week if {
 	object.keys(answer.reasons) == {"three-days"}
 }
 
+# What it allows in "A visitor trips on a path, reported the next day",
+# nothing these documents follow refuses outright in the standard it answers.
+test_next_day_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"days-since": 1,
+		"to-the-right-person": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A broken fence reported a week later",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -76,3 +88,20 @@ test_a_week_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["reporting-an-injury-or-loss"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

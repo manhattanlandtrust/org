@@ -127,6 +127,34 @@ test_asbestos if {
 	object.keys(answer.reasons) == {"not-hazardous"}
 }
 
+# What it allows in "A bin of compost", nothing these documents follow refuses
+# outright in the standard it answers.
+test_compost_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"hazardous": false,
+		"small-fuel": false,
+		"garden-chemical": false,
+		"locked-away": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A two-gallon can of mower fuel in the locked shed",
+# nothing these documents follow refuses outright in the standard it answers.
+test_mower_fuel_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"hazardous": true,
+		"small-fuel": true,
+		"garden-chemical": false,
+		"locked-away": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "The same can left by the beds",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -188,3 +216,20 @@ test_asbestos_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["storing-hazardous-substances"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

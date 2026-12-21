@@ -4,6 +4,7 @@
 package handbook.mlt.tests["who-may-be-a-director_test"]
 
 import data.handbook.mlt.policies["who-may-be-a-director"] as policy
+import data.org.fairgarden.membership.policies.directorship as standard
 import rego.v1
 
 # Example: A gardener of 40 standing for the first time
@@ -221,3 +222,53 @@ test_not_meets_additional_qualifications if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"meets-additional-qualifications"}
 }
+
+# What it allows in "A gardener of 40 standing for the first time",
+# nothing these documents follow refuses outright in the standard it answers.
+test_new_candidate_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"candidate-age": 40,
+		"is-representative": false,
+		"served-two-terms": false,
+		"set-aside-votes": 0,
+		"all-members": 12,
+		"meets-additional-qualifications": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A Director after two terms, whom eight of twelve gardens
+# vote to keep", nothing these documents follow refuses outright in the standard
+# it answers.
+test_kept_on_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"candidate-age": 60,
+		"is-representative": false,
+		"served-two-terms": true,
+		"set-aside-votes": 8,
+		"all-members": 12,
+		"meets-additional-qualifications": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["who-may-be-a-director"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

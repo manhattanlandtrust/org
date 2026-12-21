@@ -4,6 +4,7 @@
 package handbook.mlt.tests["calling-a-special-meeting_test"]
 
 import data.handbook.mlt.policies["calling-a-special-meeting"] as policy
+import data.org.fairgarden.meetings.policies["special-meetings"] as standard
 import rego.v1
 
 # Example: Two Directors call it
@@ -91,3 +92,48 @@ test_one_director if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"called"}
 }
+
+# What it allows in "Two Directors call it", nothing these documents follow
+# refuses outright in the standard it answers.
+test_two_directors_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"directors-calling": 2,
+		"officer-calling": false,
+		"members-demanding": 0,
+		"voting-members": 30,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Three of thirty gardens demand it in writing",
+# nothing these documents follow refuses outright in the standard it answers.
+test_gardens_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"directors-calling": 0,
+		"officer-calling": false,
+		"members-demanding": 3,
+		"voting-members": 30,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["calling-a-special-meeting"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

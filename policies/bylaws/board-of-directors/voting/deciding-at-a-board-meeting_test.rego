@@ -4,6 +4,7 @@
 package handbook.mlt.tests["deciding-at-a-board-meeting_test"]
 
 import data.handbook.mlt.policies["deciding-at-a-board-meeting"] as policy
+import data.org.fairgarden.meetings.policies["board-decisions"] as standard
 import rego.v1
 
 # Example: Six of nine present vote for an ordinary decision,
@@ -155,3 +156,49 @@ test_selling_with_nine if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"two-thirds"}
 }
+
+# What it allows in "Six of nine present vote for an ordinary decision,
+# of a Board of fifteen", nothing these documents follow refuses outright in the
+# standard it answers.
+test_ordinary_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"present": 9,
+		"entire-body": 15,
+		"votes-for": 6,
+		"all-assets": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Ten of fifteen vote to sell nearly all of MLT’s land",
+# nothing these documents follow refuses outright in the standard it answers.
+test_selling_everything_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"present": 12,
+		"entire-body": 15,
+		"votes-for": 10,
+		"all-assets": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["deciding-at-a-board-meeting"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

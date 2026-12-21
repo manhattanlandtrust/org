@@ -99,6 +99,21 @@ test_in_june if {
 	object.keys(answer.reasons) == {"on-time"}
 }
 
+# What it allows in "Approved at the March meeting
+# and sent before the date MLT set", nothing these documents follow refuses
+# outright in the standard it answers.
+test_in_march_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"covers-the-fiscal-year": true,
+		"has-every-part": true,
+		"approved": true,
+		"sent-by-due-date": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Drawn up by the Treasurer, and never voted on",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -127,3 +142,20 @@ test_in_june_stands if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["garden-annual-budget"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

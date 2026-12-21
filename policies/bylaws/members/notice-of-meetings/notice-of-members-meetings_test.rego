@@ -4,6 +4,7 @@
 package handbook.mlt.tests["notice-of-members-meetings_test"]
 
 import data.handbook.mlt.policies["notice-of-members-meetings"] as policy
+import data.org.fairgarden.meetings.policies.notice as standard
 import rego.v1
 
 # Example: The Annual Meeting, with notice and the nominees sent 30 days ahead
@@ -202,3 +203,52 @@ test_special_without_purpose if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"why"}
 }
+
+# What it allows in "The Annual Meeting, with notice
+# and the nominees sent 30 days ahead", nothing these documents follow refuses
+# outright in the standard it answers.
+test_annual_on_time_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"notice-days": 30,
+		"annual-meeting": true,
+		"nominees-listed": true,
+		"special-meeting": false,
+		"purpose-stated": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A special meeting called by two Directors,
+# with 10 days’ notice saying why", nothing these documents follow refuses
+# outright in the standard it answers.
+test_special_with_purpose_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"notice-days": 10,
+		"annual-meeting": false,
+		"nominees-listed": false,
+		"special-meeting": true,
+		"purpose-stated": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["notice-of-members-meetings"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

@@ -101,6 +101,21 @@ test_not_yet if {
 	object.keys(answer.reasons) == {"approved"}
 }
 
+# What it allows in "A street festival asked for 150 days ahead, approved,
+# with its insurance sent to MLT", nothing these documents follow refuses
+# outright in the standard it answers.
+test_a_festival_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"asked-in-writing": true,
+		"days-ahead": 150,
+		"committee-approved": true,
+		"insurance-shared": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Asked for 60 days ahead", the standard it answers still
 # refuses, whatever an organization that follows these documents adds.
 test_too_late_stands if {
@@ -160,3 +175,20 @@ test_not_yet_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["events-that-need-a-permit"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

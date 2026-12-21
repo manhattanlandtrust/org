@@ -156,6 +156,48 @@ test_no_sign if {
 	object.keys(answer.reasons) == {"posted"}
 }
 
+# What it allows in "Open 12 hours a week in June, with the hours on the gate",
+# nothing these documents follow refuses outright in the standard it answers.
+test_summer_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"weekly-open-hours": 12,
+		"in-season": true,
+		"bad-weather": false,
+		"hours-posted": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Open 2 hours a week in January",
+# nothing these documents follow refuses outright in the standard it answers.
+test_winter_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"weekly-open-hours": 2,
+		"in-season": false,
+		"bad-weather": false,
+		"hours-posted": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Closed for a week of storms in October",
+# nothing these documents follow refuses outright in the standard it answers.
+test_storm_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"weekly-open-hours": 0,
+		"in-season": true,
+		"bad-weather": true,
+		"hours-posted": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Open 6 hours a week in July",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -217,3 +259,20 @@ test_no_sign_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["open-to-the-public"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

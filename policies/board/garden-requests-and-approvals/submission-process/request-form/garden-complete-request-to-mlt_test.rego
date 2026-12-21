@@ -71,6 +71,22 @@ test_no_cost if {
 	object.keys(answer.reasons) == {"cost"}
 }
 
+# What it allows in "A request for a $1,200 irrigation system,
+# with why and by when", nothing these documents follow refuses outright in the
+# standard it answers.
+test_complete_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"names-the-member": true,
+		"says-what-kind": true,
+		"says-the-cost": true,
+		"says-why": true,
+		"says-when": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A request that does not say what it will cost",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -86,3 +102,20 @@ test_no_cost_stands if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["garden-complete-request-to-mlt"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0
