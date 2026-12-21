@@ -4,6 +4,7 @@
 package handbook.mlt.tests["deciding-with-a-conflict-of-interest_test"]
 
 import data.handbook.mlt.policies["deciding-with-a-conflict-of-interest"] as policy
+import data.org.fairgarden.procedure.policies["conflicts-of-interest"] as standard
 import rego.v1
 
 # Example: Disclosed, left the room, six of nine others approve
@@ -126,3 +127,34 @@ test_not_majority if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"majority"}
 }
+
+# What it allows in "Disclosed, left the room, six of nine others approve",
+# nothing these documents follow refuses outright in the standard it answers.
+test_all_well_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"disclosed": true,
+		"left-the-room": true,
+		"disinterested-votes-for": 6,
+		"disinterested-present": 9,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["deciding-with-a-conflict-of-interest"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

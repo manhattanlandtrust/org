@@ -64,6 +64,18 @@ test_doubled if {
 	object.keys(answer.reasons) == {"unchanged"}
 }
 
+# What it allows in "Approved by email, and bought as asked",
+# nothing these documents follow refuses outright in the standard it answers.
+test_emailed_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"confirmed-in-writing": true,
+		"changed-since": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Said yes on the phone", the standard it answers still
 # refuses, whatever an organization that follows these documents adds.
 test_on_the_phone_stands if {
@@ -88,3 +100,20 @@ test_doubled_stands if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["garden-approval-from-mlt"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

@@ -63,6 +63,30 @@ test_after_hours if {
 	object.keys(answer.reasons) == {"member-or-open"}
 }
 
+# What it allows in "A member watering their bed early in the morning",
+# nothing these documents follow refuses outright in the standard it answers.
+test_member_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"is-member": true,
+		"during-open-hours": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A neighbor during the posted open hours",
+# nothing these documents follow refuses outright in the standard it answers.
+test_visitor_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"is-member": false,
+		"during-open-hours": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A neighbor after the garden has closed",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -89,3 +113,20 @@ test_after_hours_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["getting-into-a-garden"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

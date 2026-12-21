@@ -4,6 +4,7 @@
 package handbook.mlt.tests["investing-mlts-funds_test"]
 
 import data.handbook.mlt.policies["investing-mlts-funds"] as policy
+import data.org.fairgarden.finances.policies.investments as standard
 import rego.v1
 
 # Example: A bond fund the Board chose
@@ -41,3 +42,29 @@ test_not_board if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"board"}
 }
+
+# What it allows in "A bond fund the Board chose",
+# nothing these documents follow refuses outright in the standard it answers.
+test_all_well_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {"board-approved": true}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["investing-mlts-funds"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

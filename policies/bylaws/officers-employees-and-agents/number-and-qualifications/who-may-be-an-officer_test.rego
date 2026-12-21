@@ -4,6 +4,7 @@
 package handbook.mlt.tests["who-may-be-an-officer_test"]
 
 import data.handbook.mlt.policies["who-may-be-an-officer"] as policy
+import data.org.fairgarden.membership.policies["holding-office"] as standard
 import rego.v1
 
 # Example: A Director standing for Treasurer
@@ -166,3 +167,51 @@ test_third_term if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"two-terms"}
 }
+
+# What it allows in "A Director standing for Treasurer",
+# nothing these documents follow refuses outright in the standard it answers.
+test_treasurer_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"is-director": true,
+		"president-and-secretary": false,
+		"served-two-terms": false,
+		"set-aside-votes": 0,
+		"entire-body": 15,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A President after two terms,
+# whom ten of fifteen Directors keep", nothing these documents follow refuses
+# outright in the standard it answers.
+test_kept_on_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"is-director": true,
+		"president-and-secretary": false,
+		"served-two-terms": true,
+		"set-aside-votes": 10,
+		"entire-body": 15,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["who-may-be-an-officer"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

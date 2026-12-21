@@ -65,6 +65,18 @@ test_stale if {
 	object.keys(answer.reasons) == {"reconciled"}
 }
 
+# What it allows in "The Treasurer keeps it, reconciled last month",
+# nothing these documents follow refuses outright in the standard it answers.
+test_kept_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"custodian-recorded": true,
+		"days-since-reconciled": 30,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Kept in the shed, nobody’s in particular",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -90,3 +102,20 @@ test_stale_stands if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["garden-petty-cash-custodian"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

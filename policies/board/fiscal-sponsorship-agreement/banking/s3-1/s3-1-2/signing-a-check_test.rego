@@ -117,6 +117,33 @@ test_tightened_ok if {
 	answer.allow == true
 }
 
+# What it allows in "Signed by the garden’s Chair and Treasurer",
+# nothing these documents follow refuses outright in the standard it answers.
+test_garden_pair_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"authorized-signatures": 2,
+		"sponsor-signer-required": false,
+		"sponsor-signed": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Signed by the garden Treasurer and MLT’s Treasurer,
+# where MLT requires one of its own", nothing these documents follow refuses
+# outright in the standard it answers.
+test_tightened_ok_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"authorized-signatures": 2,
+		"sponsor-signer-required": true,
+		"sponsor-signed": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "Signed by the Treasurer alone",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -174,3 +201,20 @@ test_tightened_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["signing-a-check"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

@@ -88,6 +88,32 @@ test_approved if {
 	answer.allow == true
 }
 
+# What it allows in "Sending every gardener notice of the Annual Meeting",
+# nothing these documents follow refuses outright in the standard it answers.
+test_annual_meeting_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"for-notices": true,
+		"group-approved": false,
+		"board-approved": false,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "A survey both the garden and the Board approved",
+# nothing these documents follow refuses outright in the standard it answers.
+test_approved_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"for-notices": false,
+		"group-approved": true,
+		"board-approved": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A fundraising appeal to every gardener, nobody asked",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -116,3 +142,20 @@ test_fundraising_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["using-a-garden-membership-list"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

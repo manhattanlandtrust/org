@@ -3,6 +3,7 @@
 package handbook.mlt.tests["changing-the-bylaws_test"]
 
 import data.handbook.mlt.policies["changing-the-bylaws"] as policy
+import data.org.fairgarden.procedure.policies["amending-the-bylaws"] as standard
 import rego.v1
 
 # Example: Sent out in good time, and everyone agrees
@@ -229,3 +230,65 @@ test_fewer_than_a_quorum if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"votes-make-a-quorum"}
 }
+
+# What it allows in "Sent out in good time, and everyone agrees",
+# nothing these documents follow refuses outright in the standard it answers.
+test_everyone_agrees_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"change-notice": 17,
+		"votes-for": 12,
+		"votes-cast": 12,
+		"quorum-present": true,
+		"quorum-votes": 1,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "Sent out exactly 10 days ahead",
+# nothing these documents follow refuses outright in the standard it answers.
+test_on_the_day_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"change-notice": 10,
+		"votes-for": 12,
+		"votes-cast": 12,
+		"quorum-present": true,
+		"quorum-votes": 1,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# What it allows in "8 of 12 vote for it", nothing these documents follow
+# refuses outright in the standard it answers.
+test_just_enough_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"change-notice": 17,
+		"votes-for": 8,
+		"votes-cast": 12,
+		"quorum-present": true,
+		"quorum-votes": 1,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["changing-the-bylaws"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

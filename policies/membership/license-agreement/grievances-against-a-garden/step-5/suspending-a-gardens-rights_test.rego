@@ -160,6 +160,20 @@ test_not_heard if {
 	object.keys(answer.reasons) == {"heard"}
 }
 
+# What it allows in "Three weeks on probation without improving, and heard",
+# nothing these documents follow refuses outright in the standard it answers.
+test_all_well_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"on-probation": true,
+		"weeks-on-probation": 3,
+		"members-written-to": true,
+		"heard": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A group never put on probation",
 # the standard it answers still refuses, whatever an organization
 # that follows these documents adds.
@@ -281,3 +295,20 @@ test_not_heard_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["suspending-a-gardens-rights"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

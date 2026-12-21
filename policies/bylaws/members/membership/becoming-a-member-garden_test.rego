@@ -4,6 +4,7 @@
 package handbook.mlt.tests["becoming-a-member-garden_test"]
 
 import data.handbook.mlt.policies["becoming-a-member-garden"] as policy
+import data.org.fairgarden.membership.policies.joining as standard
 import rego.v1
 
 # Example: A garden on MLT land whose group has signed its license
@@ -87,3 +88,33 @@ test_unsigned if {
 	answer.missing == []
 	object.keys(answer.reasons) == {"licensed"}
 }
+
+# What it allows in "A garden on MLT land whose group has signed its license",
+# nothing these documents follow refuses outright in the standard it answers.
+test_licensed_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"is-organization": true,
+		"runs-a-space": true,
+		"agreement-signed": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["becoming-a-member-garden"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

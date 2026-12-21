@@ -96,6 +96,20 @@ test_lunch if {
 	object.keys(answer.reasons) == {"small-need"}
 }
 
+# What it allows in "A $12 hose fitting, logged with its receipt",
+# nothing these documents follow refuses outright in the standard it answers.
+test_hose_fitting_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"small-and-immediate": true,
+		"petty-cost": 12,
+		"petty-limit": 30,
+		"logged": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "A $90 wheelbarrow", the standard it answers still refuses,
 # whatever an organization that follows these documents adds.
 test_too_big_stands if {
@@ -123,3 +137,20 @@ test_lunch_stands if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["garden-spending-petty-cash"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0

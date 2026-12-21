@@ -91,6 +91,20 @@ test_locked_out if {
 	object.keys(answer.reasons) == {"access"}
 }
 
+# What it allows in "Keys handed out by the key keeper,
+# with MLT holding a copy", nothing these documents follow refuses outright in
+# the standard it answers.
+test_in_order_nothing_beneath_refuses if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"key-procedures-adopted": true,
+		"sponsor-has-current-key": true,
+		"members-have-access": true,
+	}}]
+	every answer in answers {
+		not refused_beneath(answer)
+	}
+}
+
 # What it refuses in "The lock was changed, and MLT was never sent the new
 # combination", the standard it answers still refuses,
 # whatever an organization that follows these documents adds.
@@ -148,3 +162,20 @@ test_locked_out_stands_in_the_agreement if {
 		answer.allow == false
 	}
 }
+
+# This policy’s own answer, among those the standard puts together.
+own := `handbook.mlt.policies["keys-to-a-garden"].decision`
+
+# Whether an answer beneath this one, of an organization these documents follow,
+# refuses outright: for what it was told, and not for what it was not.
+refused_beneath(answer) if {
+	some mine in answer.by
+	mine.by == own
+	some other in answer.by
+	other.layer < mine.layer
+	other.decision.allow == false
+	not lacking(other)
+}
+
+# Whether an answer wants facts it was not told.
+lacking(other) if count(other.decision.missing) > 0
