@@ -38,10 +38,3 @@ From the Garden License Agreement, sections 1, 2, 4 and 5,
 as the members adopted it at the 2024 annual meeting for May 1,
 2025 to April 30, 2027. It raised the yearly fee from $50 to $100,
 and shortened the notice for an event that needs a permit from 120 days to 30.
-
-The document the members adopted still says otherwise in two places,
-for MLT to settle. Section 4 says “Fifty Dollars ($100.00)”:
-the figure was changed, and the words were not, and this goes by the figure.
-Its first page says it runs until April 30, 2027,
-where section 5 says “April 30th, 2023” and section 13 “2025-04-30”:
-section 5 has a blank for the date here, and this goes by the first page.
