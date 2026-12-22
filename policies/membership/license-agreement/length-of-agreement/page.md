@@ -3,7 +3,7 @@
 <!-- part: {id: "length-of-agreement", policy: "renewing-a-license"} -->
 
 This Agreement will be in full force and effect for two (2) years
-beginning upon signing and ending on [End Date],
+beginning upon signing and ending on April 30th, 2027,
 or earlier subject to terms of this Agreement,
 with the option to renew.
 If an agreement is to be offered for renewal to the GARDEN GROUP,

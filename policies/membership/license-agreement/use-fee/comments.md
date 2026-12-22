@@ -38,3 +38,6 @@ From the Garden License Agreement, sections 1, 2, 4 and 5,
 as the members adopted it at the 2024 annual meeting for May 1,
 2025 to April 30, 2027. It raised the yearly fee from $50 to $100,
 and shortened the notice for an event that needs a permit from 120 days to 30.
+
+Corrected here: the document the members adopted says “Fifty Dollars ($100.00)”.
+The figure had been changed from $50 to $100, and the words before it had not.

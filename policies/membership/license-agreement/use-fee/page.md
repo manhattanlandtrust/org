@@ -4,7 +4,7 @@
 
 THE GARDEN GROUP will be charged Ten Dollars ($10.00)
 upon signing this Agreement
-and a minimum annual membership fee of Fifty Dollars ($100.00),
+and a minimum annual membership fee of One Hundred Dollars ($100.00),
 payable to MLT at the latest on May 31st of each year.
 
 ---
