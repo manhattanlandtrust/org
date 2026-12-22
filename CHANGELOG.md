@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.01-alpha.5
+
+- In a fork, *Upgrade (do not squash)* waits on an upgrade until `pnpm dist upgrade --merge` merges it, where it failed and left a red check on main. It goes by the commits a pull request brings of this repository's, not by its branch's name ([#30](https://github.com/fairgarden/core/pull/30))
+- `@fairgarden/distribution` 0.1.0-alpha.13 → 0.1.0-alpha.14 ([release notes](https://github.com/fairgarden/distribution/releases/tag/v0.1.0-alpha.14))
+
 ## 26.12.01-alpha.4
 
 - The services decide by the policy minified, which is smaller to load. Each shows anyone the part of it that it goes by, at its own `/policy`, wherever that is kept, and no longer the whole of it: id's as a privacy policy, members' as the terms of membership ([#28](https://github.com/fairgarden/core/pull/28))
