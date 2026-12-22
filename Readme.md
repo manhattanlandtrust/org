@@ -2,7 +2,7 @@
 
 <!-- fg:version -->
 
-Version **26.12.01-alpha.4**
+Version **26.12.01-alpha.5**
 
 <!-- /fg:version -->
 
@@ -15,7 +15,7 @@ Version **26.12.01-alpha.4**
 | [`@fairgarden/procedure`](https://github.com/fairgarden/procedure)<br>An organization's bylaws, and its policies and procedures: drafted as what people do, decided by rules anyone can read, run as Open Policy Agent policy | 0.1.0-alpha.4 | [v0.1.0-alpha.4](https://github.com/fairgarden/procedure/tree/v0.1.0-alpha.4) | `apps/procedure` |
 | [`@fairgarden/certification`](https://github.com/fairgarden/certification)<br>Browser tests across a distribution's modules, as a monolith or each on its own, and the checks an app passes to be certified for FairGarden | 0.1.0-alpha.2 | [v0.1.0-alpha.2](https://github.com/fairgarden/certification/tree/v0.1.0-alpha.2) | `packages/certification` |
 | [`@fairgarden/design`](https://github.com/fairgarden/design)<br>FairGarden Design System | 0.1.0-alpha.7 | [v0.1.0-alpha.7](https://github.com/fairgarden/design/tree/v0.1.0-alpha.7) | `packages/design` |
-| [`@fairgarden/distribution`](https://github.com/fairgarden/distribution)<br>Compose versioned modules into a distribution, and extend one distribution from another | 0.1.0-alpha.13 | [v0.1.0-alpha.13](https://github.com/fairgarden/distribution/tree/v0.1.0-alpha.13) | `packages/distribution` |
+| [`@fairgarden/distribution`](https://github.com/fairgarden/distribution)<br>Compose versioned modules into a distribution, and extend one distribution from another | 0.1.0-alpha.14 | [v0.1.0-alpha.14](https://github.com/fairgarden/distribution/tree/v0.1.0-alpha.14) | `packages/distribution` |
 | [`@fairgarden/indicators`](https://github.com/fairgarden/indicators)<br>Put locale, preferences and flags into the path, so every variant of a Next.js page is a static cache key | 0.1.0-alpha.3 | [v0.1.0-alpha.3](https://github.com/fairgarden/indicators/tree/v0.1.0-alpha.3) | `packages/indicators` |
 | [`@fairgarden/localization`](https://github.com/fairgarden/localization)<br>Fluent translations for React: compiled at build time, typed from the source locale, formatted on the server | 0.1.0-alpha.2 | [v0.1.0-alpha.2](https://github.com/fairgarden/localization/tree/v0.1.0-alpha.2) | `packages/localization` |
 | [`@fairgarden/monolith`](https://github.com/fairgarden/monolith)<br>Compose several Next.js apps into a single deployable monolith | 0.1.0-alpha.1 | [v0.1.0-alpha.1](https://github.com/fairgarden/monolith/tree/v0.1.0-alpha.1) | `packages/monolith` |
