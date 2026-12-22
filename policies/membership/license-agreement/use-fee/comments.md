@@ -41,3 +41,7 @@ and shortened the notice for an event that needs a permit from 120 days to 30.
 
 Corrected here: the document the members adopted says “Fifty Dollars ($100.00)”.
 The figure had been changed from $50 to $100, and the words before it had not.
+
+The first page of that document says it runs until April 30, 2027,
+where section 5 says “April 30th, 2023” and section 13 “2025-04-30”:
+section 5 has a blank for the date here, and this goes by the first page.

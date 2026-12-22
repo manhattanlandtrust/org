@@ -17,11 +17,6 @@ and the old one ending is at least 60 days.
 
 From the Garden License Agreement, section 5.
 
-Corrected here: the document the members adopted says “April 30th, 2023”,
-which is before this license begins. It ends on April 30, 2027,
-as its first page says. Section 13 of that document also has a line,
-“MLT License Agreement ending 2025-04-30”, which is left out here.
-
 ### Examples
 
 - **Sent two and a half months ahead**:
