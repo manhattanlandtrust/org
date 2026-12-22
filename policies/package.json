@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "fg-dist policy build",
+    "build": "fg-dist policy build --minify",
     "test": "fg-dist policy test",
     "lint": "fg-dist policy lint"
   },

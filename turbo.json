@@ -90,6 +90,9 @@
       "passThroughEnv": [
         "OPA",
         "VERCEL_GIT_COMMIT_SHA",
+        "VERCEL_GIT_PROVIDER",
+        "VERCEL_GIT_REPO_OWNER",
+        "VERCEL_GIT_REPO_SLUG",
         "GITHUB_SHA"
       ]
     },
@@ -155,23 +158,32 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/brand/**",
-        "$TURBO_ROOT$/policies/**"
+        "$TURBO_ROOT$/policies/**",
+        "!$TURBO_ROOT$/policies/node_modules/**",
+        "!$TURBO_ROOT$/policies/dist/**",
+        "!$TURBO_ROOT$/policies/.turbo/**"
       ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
         "dist/**",
         ".opa/**",
+        ".chromium/**",
         ".handbook/**",
         "public/brand/**"
       ],
       "env": [
         "FG_BRAND_DIR",
         "FG_ID_NAME",
-        "FG_PROCEDURE_ID_URL"
+        "FG_PROCEDURE_ID_URL",
+        "VERCEL"
       ],
       "passThroughEnv": [
-        "OPA"
+        "OPA",
+        "VERCEL_GIT_COMMIT_SHA",
+        "VERCEL_GIT_PROVIDER",
+        "VERCEL_GIT_REPO_OWNER",
+        "VERCEL_GIT_REPO_SLUG"
       ]
     },
     "@fairgarden/core-monolith#build": {
@@ -182,7 +194,10 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/brand/**",
-        "$TURBO_ROOT$/policies/**"
+        "$TURBO_ROOT$/policies/**",
+        "!$TURBO_ROOT$/policies/node_modules/**",
+        "!$TURBO_ROOT$/policies/dist/**",
+        "!$TURBO_ROOT$/policies/.turbo/**"
       ],
       "outputs": [
         ".next/**",
@@ -190,6 +205,7 @@
         "dist/**",
         ".policy/**",
         ".opa/**",
+        ".chromium/**",
         ".handbook/**",
         "app/**",
         "pages/**",
@@ -199,10 +215,15 @@
         "FG_BRAND_DIR",
         "FG_ID_NAME",
         "FG_MEMBERS_ID_URL",
-        "FG_PROCEDURE_ID_URL"
+        "FG_PROCEDURE_ID_URL",
+        "VERCEL"
       ],
       "passThroughEnv": [
-        "OPA"
+        "OPA",
+        "VERCEL_GIT_COMMIT_SHA",
+        "VERCEL_GIT_PROVIDER",
+        "VERCEL_GIT_REPO_OWNER",
+        "VERCEL_GIT_REPO_SLUG"
       ]
     },
     "@fairgarden/id#dev": {

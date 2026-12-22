@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.12.01-alpha.4
+
+- The services decide by the policy minified, which is smaller to load. Each shows anyone the part of it that it goes by, at its own `/policy`, wherever that is kept, and no longer the whole of it: id's as a privacy policy, members' as the terms of membership ([#28](https://github.com/fairgarden/core/pull/28))
+- `@fairgarden/policy` 0.1.0-alpha.4 → 0.1.0-alpha.5 ([release notes](https://github.com/fairgarden/policy/releases/tag/v0.1.0-alpha.5))
+- `@fairgarden/distribution` 0.1.0-alpha.12 → 0.1.0-alpha.13 ([release notes](https://github.com/fairgarden/distribution/releases/tag/v0.1.0-alpha.13))
+- `@fairgarden/id` 0.1.0-alpha.3 → 0.1.0-alpha.4 ([release notes](https://github.com/fairgarden/id/releases/tag/v0.1.0-alpha.4))
+- `@fairgarden/members` 0.1.0-alpha.3 → 0.1.0-alpha.4 ([release notes](https://github.com/fairgarden/members/releases/tag/v0.1.0-alpha.4))
+- `@fairgarden/certification` 0.1.0-alpha.1 → 0.1.0-alpha.2 ([release notes](https://github.com/fairgarden/certification/releases/tag/v0.1.0-alpha.2))
+- `@fairgarden/procedure` 0.1.0-alpha.3 → 0.1.0-alpha.4 ([release notes](https://github.com/fairgarden/procedure/releases/tag/v0.1.0-alpha.4))
+
 ## 26.12.01-alpha.3
 
 - `@fairgarden/policy` 0.1.0-alpha.3 → 0.1.0-alpha.4 ([release notes](https://github.com/fairgarden/policy/releases/tag/v0.1.0-alpha.4))

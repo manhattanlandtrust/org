@@ -60,6 +60,9 @@ CLAUDE.md
 # procedure's build: the opa CLI, for it to compile policies with
 /.opa
 
+# and the Chromium it prints signed agreements with
+/.chromium
+
 # procedure's build: the documents in policies/handbook, compiled
 /.handbook
 
