@@ -2,30 +2,18 @@
 
 <!-- part: {
   id: "s3-1-6",
-  policy: "adding-controls-on-a-garden",
-  also: [
+  passages: [
+    "adding-controls-on-a-garden",
     "tightening-who-signs-checks",
     "suspending-a-debit-card",
     "setting-approval-thresholds"
   ]
 } -->
 
-- Additional Controls: If MLT identifies any compliance issues
-  or suspects misuse,
-  it may impose additional reporting requirements (e.g., more frequent reports)
-  or require prior written approval for certain transactions.
+- [Additional controls](./adding-controls-on-a-garden/page.md)
 
-- Check Cosigners: MLT reserves the right to tighten check-signing controls
-  if policies are violated,
-  potentially revoking the Garden’s ability to co-sign checks
-  or requiring MLT signatures on all checks.
+- [Check cosigners](./tightening-who-signs-checks/page.md)
 
-- Debit Cards: MLT may suspend or deactivate any debit cards
-  if misuse is suspected or procedures are not followed.
+- [Debit cards](./suspending-a-debit-card/page.md)
 
-- Approval Thresholds: MLT may define expense approval thresholds
-  at its discretion.
-
----
-
-[Comments on it, which are not binding](./comments.md)
+- [Approval thresholds](./setting-approval-thresholds/page.md)

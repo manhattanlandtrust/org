@@ -5,6 +5,7 @@
 #     id: "garden-operations"
 #     name: "Garden Operations and Maintenance Committee"
 #     purpose: "Looks after MLT’s gardens with the garden groups that run them."
+#     of: "board"
 #     handles:
 #       - "Approves construction, utilities and the cutting of tall trees"
 #       - "Approves events that need a government permit"
@@ -26,6 +27,7 @@ record := found if {
 id := record.id
 name := record.name
 purpose := record.purpose
+of := record.of
 handles := record.handles
 head := record.head
 set_in := record.setIn
