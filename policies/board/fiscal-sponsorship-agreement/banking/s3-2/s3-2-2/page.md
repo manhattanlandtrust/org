@@ -1,21 +1,19 @@
 # § 3.2.2 Reimbursements and Purchases
 
-<!-- part: {id: "s3-2-2", policy: "reimbursing-a-garden"} -->
+<!-- part: {
+  id: "s3-2-2",
+  passages: [
+    "request-process",
+    "reimbursing-a-garden",
+    "mlt-approved-purchases",
+    "mlts-bookkeeping"
+  ]
+} -->
 
-- Request Process: All reimbursement and purchase requests must follow the
-  approval procedure detailed in [§ 6.3](../../../activities/s6-3/page.md).
+- [Request process](./request-process/page.md)
 
-- Reimbursements: The Garden submits receipts for MLT-approved expenses to
-  request reimbursement.
+- [Reimbursements](./reimbursing-a-garden/page.md)
 
-- MLT-Approved Purchases: Alternatively, the Garden may request
-  that MLT place an order or purchase items on its behalf.
+- [MLT-approved purchases](./mlt-approved-purchases/page.md)
 
-- MLT Bookkeeping: MLT handles all accounting and reporting for Option B.
-  The Garden need only provide receipts or documentation for expenses as
-  requested; no formal quarterly or annual financial reporting is required under
-  this option.
-
----
-
-[Comments on it, which are not binding](./comments.md)
+- [MLT bookkeeping](./mlts-bookkeeping/page.md)

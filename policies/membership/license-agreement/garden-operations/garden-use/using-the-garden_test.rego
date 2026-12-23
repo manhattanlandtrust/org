@@ -18,24 +18,15 @@ import rego.v1
 #   example:
 #     id: "workday"
 #     title: "A work day weeding the beds"
-#     facts:
-#       "for-private-gain": false
-#       alcohol: false
-#       "illegal-or-nuisance": false
+#     facts: {public: true, sober: true, lawful: true}
 #     expect: {allow: true}
 test_workday if {
-	answer := policy.decision with input as {"facts": {
-		"for-private-gain": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"public": true, "sober": true, "lawful": true}}
 	answer.allow == true
 }
 
 # Example: A neighbor parks a scooter there
-# It is for someone’s own gain or convenience: parking a vehicle,
-# storing furniture or goods, selling for their own profit,
-# keeping animals that live there, or living there, no alcohol is drunk,
+# It is for someone’s own gain or convenience, no alcohol is drunk,
 # made or sold, and it is neither illegal nor a nuisance.
 # The answer should be no, because of (a).
 
@@ -45,17 +36,10 @@ test_workday if {
 #   example:
 #     id: "parking"
 #     title: "A neighbor parks a scooter there"
-#     facts:
-#       "for-private-gain": true
-#       alcohol: false
-#       "illegal-or-nuisance": false
+#     facts: {public: false, sober: true, lawful: true}
 #     expect: {allow: false, because: ["public"]}
 test_parking if {
-	answer := policy.decision with input as {"facts": {
-		"for-private-gain": true,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"public": false, "sober": true, "lawful": true}}
 	answer.allow == false
 	answer.missing == []
 	object.keys(answer.reasons) == {"public"}
@@ -72,29 +56,42 @@ test_parking if {
 #   example:
 #     id: "beer"
 #     title: "A harvest party with beer"
-#     facts:
-#       "for-private-gain": false
-#       alcohol: true
-#       "illegal-or-nuisance": false
-#     expect: {allow: false, because: ["no-alcohol"]}
+#     facts: {public: true, sober: false, lawful: true}
+#     expect: {allow: false, because: ["sober"]}
 test_beer if {
-	answer := policy.decision with input as {"facts": {
-		"for-private-gain": false,
-		"alcohol": true,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"public": true, "sober": false, "lawful": true}}
 	answer.allow == false
 	answer.missing == []
-	object.keys(answer.reasons) == {"no-alcohol"}
+	object.keys(answer.reasons) == {"sober"}
+}
+
+# Example: A dice game for money
+# It is for no one’s own gain or convenience, no alcohol is drunk, made or sold,
+# and it is illegal, or a nuisance.
+# The answer should be no, because of (c).
+
+# METADATA
+# title: "A dice game for money"
+# custom:
+#   example:
+#     id: "dice"
+#     title: "A dice game for money"
+#     facts: {public: true, sober: true, lawful: false}
+#     expect: {allow: false, because: ["lawful"]}
+test_dice if {
+	answer := policy.decision with input as {"facts": {"public": true, "sober": true, "lawful": false}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"lawful"}
 }
 
 # What it allows in "A work day weeding the beds",
 # nothing these documents follow refuses outright in the standard it answers.
 test_workday_nothing_beneath_refuses if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
-		"for-private-gain": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
+		"public": true,
+		"sober": true,
+		"lawful": true,
 	}}]
 	every answer in answers {
 		not refused_beneath(answer)
@@ -106,9 +103,9 @@ test_workday_nothing_beneath_refuses if {
 # that follows these documents adds.
 test_parking_stands if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
-		"for-private-gain": true,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
+		"public": false,
+		"sober": true,
+		"lawful": true,
 	}}]
 	every answer in answers {
 		answer.allow == false
@@ -120,9 +117,22 @@ test_parking_stands if {
 # that follows these documents adds.
 test_beer_stands if {
 	answers := [answer | answer := standard.decision with input as {"facts": {
-		"for-private-gain": false,
-		"alcohol": true,
-		"illegal-or-nuisance": false,
+		"public": true,
+		"sober": false,
+		"lawful": true,
+	}}]
+	every answer in answers {
+		answer.allow == false
+	}
+}
+
+# What it refuses in "A dice game for money", the standard it answers still
+# refuses, whatever an organization that follows these documents adds.
+test_dice_stands if {
+	answers := [answer | answer := standard.decision with input as {"facts": {
+		"public": true,
+		"sober": true,
+		"lawful": false,
 	}}]
 	every answer in answers {
 		answer.allow == false
@@ -134,9 +144,9 @@ test_beer_stands if {
 # that follows these documents adds.
 test_parking_stands_in_the_agreement if {
 	answers := [answer | answer := agreement.decision with input as {"facts": {
-		"for-private-gain": true,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
+		"public": false,
+		"sober": true,
+		"lawful": true,
 		"clause": "operations.fairgarden.org/policies/space-use",
 	}}]
 	every answer in answers {
@@ -149,9 +159,23 @@ test_parking_stands_in_the_agreement if {
 # that follows these documents adds.
 test_beer_stands_in_the_agreement if {
 	answers := [answer | answer := agreement.decision with input as {"facts": {
-		"for-private-gain": false,
-		"alcohol": true,
-		"illegal-or-nuisance": false,
+		"public": true,
+		"sober": false,
+		"lawful": true,
+		"clause": "operations.fairgarden.org/policies/space-use",
+	}}]
+	every answer in answers {
+		answer.allow == false
+	}
+}
+
+# What it refuses in "A dice game for money", the agreement it is a clause of
+# still refuses, whatever an organization that follows these documents adds.
+test_dice_stands_in_the_agreement if {
+	answers := [answer | answer := agreement.decision with input as {"facts": {
+		"public": true,
+		"sober": true,
+		"lawful": false,
 		"clause": "operations.fairgarden.org/policies/space-use",
 	}}]
 	every answer in answers {

@@ -1,6 +1,6 @@
 # Chapter 4: What the bylaws leave to the Board
 
-<!-- chapter: {id: "board-resolutions"} -->
+<!-- chapter: {id: "board-resolutions", adoptedBy: "board"} -->
 
 ## Parts
 

@@ -18,42 +18,40 @@
 #     subject: "An activity"
 #     action: "take place in a garden or on its sidewalk"
 #     facts:
-#       - id: "for-private-gain"
+#       - id: "public"
 #         type: "yes-no"
-#         label: "it is for someone’s own gain or convenience:
-#           parking a vehicle, storing furniture or goods,
-#           selling for their own profit, keeping animals that live there,
-#           or living there"
-#         negative: "it is for no one’s own gain or convenience"
-#       - id: "alcohol"
+#         label: "it is for no one’s own gain or convenience"
+#         negative: "it is for someone’s own gain or convenience"
+#         policy: "no-private-use"
+#       - id: "sober"
 #         type: "yes-no"
-#         label: "alcohol is drunk, made or sold"
-#         negative: "no alcohol is drunk, made or sold"
-#       - id: "illegal-or-nuisance"
+#         label: "no alcohol is drunk, made or sold"
+#         negative: "alcohol is drunk, made or sold"
+#         policy: "no-alcohol-in-a-garden"
+#       - id: "lawful"
 #         type: "yes-no"
-#         label: "it is illegal, or a nuisance such as drugs,
-#           gambling or loud music"
-#         negative: "it is neither illegal nor a nuisance"
+#         label: "it is neither illegal nor a nuisance"
+#         negative: "it is illegal, or a nuisance"
+#         policy: "nothing-illegal-in-a-garden"
 #     requirements:
 #       - id: "public"
-#         condition:
-#           match: "all"
-#           tests: [{fact: "for-private-gain", is: false}]
+#         condition: {match: "all", tests: [{fact: "public", is: true}]}
 #         reason: "A garden is for the public, never anyone’s own gain
 #           or convenience."
-#       - id: "no-alcohol"
-#         condition: {match: "all", tests: [{fact: "alcohol", is: false}]}
+#       - id: "sober"
+#         condition: {match: "all", tests: [{fact: "sober", is: true}]}
 #         reason: "No alcohol is drunk, made or sold in a garden
 #           or on its sidewalk."
 #       - id: "lawful"
-#         condition:
-#           match: "all"
-#           tests: [{fact: "illegal-or-nuisance", is: false}]
+#         condition: {match: "all", tests: [{fact: "lawful", is: true}]}
 #         reason: "Nothing illegal, and no nuisance, in a garden."
 #     standard: "operations.fairgarden.org/policies/space-use"
 #     bindsFollowers: true
 package handbook.mlt.policies["using-the-garden"]
 
+import data.handbook.mlt.policies["no-alcohol-in-a-garden"] as no_alcohol_in_a_garden
+import data.handbook.mlt.policies["no-private-use"] as no_private_use
+import data.handbook.mlt.policies["nothing-illegal-in-a-garden"] as nothing_illegal_in_a_garden
 import rego.v1
 
 # METADATA
@@ -72,9 +70,13 @@ import rego.v1
 #   kind: permission
 #   topic: "spaces"
 #   facts:
-#     - "for-private-gain"
-#     - "alcohol"
-#     - "illegal-or-nuisance"
+#     - "public"
+#     - "sober"
+#     - "lawful"
+#   answered_by:
+#     public: "no-private-use"
+#     sober: "no-alcohol-in-a-garden"
+#     lawful: "nothing-illegal-in-a-garden"
 #   standard: "operations.fairgarden.org/policies/space-use"
 #   clause_of:
 #     "membership.fairgarden.org/policies/member-agreement":
@@ -86,30 +88,51 @@ decision := {"allow": allow, "reasons": reasons, "missing": missing}
 # What it was told, each fact only in a form it can use:
 # true or false for a yes or no, a number for a number or an amount,
 # and one of the choices for a choice. Anything else is as good as not told.
-# for-private-gain: whether it is for someone’s own gain or convenience:
-# parking a vehicle, storing furniture or goods, selling for their own profit,
-# keeping animals that live there, or living there; true or false
-# alcohol: whether alcohol is drunk, made or sold; true or false
-# illegal-or-nuisance: whether it is illegal, or a nuisance such as drugs,
-# gambling or loud music; true or false
-told_fact("for-private-gain") := input.facts["for-private-gain"] if is_boolean(input.facts["for-private-gain"])
+# public: whether it is for no one’s own gain or convenience; true or false
+# sober: whether no alcohol is drunk, made or sold; true or false
+# lawful: whether it is neither illegal nor a nuisance; true or false
+told_fact("public") := input.facts.public if is_boolean(input.facts.public)
 
-told_fact("alcohol") := input.facts.alcohol if is_boolean(input.facts.alcohol)
+told_fact("sober") := input.facts.sober if is_boolean(input.facts.sober)
 
-told_fact("illegal-or-nuisance") := input.facts["illegal-or-nuisance"] if is_boolean(input.facts["illegal-or-nuisance"])
+told_fact("lawful") := input.facts.lawful if is_boolean(input.facts.lawful)
 
 fact_pairs contains [id, value] if {
-	some id in ["for-private-gain", "alcohol", "illegal-or-nuisance"]
+	some id in ["public", "sober", "lawful"]
 	value := told_fact(id)
+}
+
+# Not told: what no-private-use answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["public", no_private_use.decision.allow] if {
+	not told_yes_no("public")
+	count(no_private_use.decision.missing) == 0
+}
+
+# Not told: what no-alcohol-in-a-garden answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["sober", no_alcohol_in_a_garden.decision.allow] if {
+	not told_yes_no("sober")
+	count(no_alcohol_in_a_garden.decision.missing) == 0
+}
+
+# Not told: what nothing-illegal-in-a-garden answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["lawful", nothing_illegal_in_a_garden.decision.allow] if {
+	not told_yes_no("lawful")
+	count(nothing_illegal_in_a_garden.decision.missing) == 0
 }
 
 facts[id] := value if some [id, value] in fact_pairs
 
 told := object.keys(facts)
 
+# Whether a fact was told as true or false.
+told_yes_no(id) if is_boolean(input.facts[id])
+
 # Facts it was not told, or not in a form it can use.
 # With any of them, the answer is no.
-missing := [id | some id in ["for-private-gain", "alcohol", "illegal-or-nuisance"]; not id in told]
+missing := [id | some id in ["public", "sober", "lawful"]; not id in told]
 
 default allow := false
 
@@ -120,13 +143,13 @@ allow if {
 }
 
 # (a) it is for no one’s own gain or convenience
-met contains "public" if facts["for-private-gain"] == false
+met contains "public" if facts.public == true
 
 # (b) no alcohol is drunk, made or sold
-met contains "no-alcohol" if facts.alcohol == false
+met contains "sober" if facts.sober == true
 
 # (c) it is neither illegal nor a nuisance
-met contains "lawful" if facts["illegal-or-nuisance"] == false
+met contains "lawful" if facts.lawful == true
 
 # Once every fact is known, each requirement with a reason that is neither met
 # nor waived stands in the way.
@@ -145,7 +168,6 @@ reasons[id] := reason_words[id] if some id in failing
 #   reason_words:
 #     public: "A garden is for the public, never anyone’s own gain
 #       or convenience."
-#     "no-alcohol": "No alcohol is drunk, made or sold in a garden
-#       or on its sidewalk."
+#     sober: "No alcohol is drunk, made or sold in a garden or on its sidewalk."
 #     lawful: "Nothing illegal, and no nuisance, in a garden."
 reason_words := said.custom.reason_words if said := rego.metadata.rule()

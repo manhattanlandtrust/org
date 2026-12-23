@@ -24,7 +24,8 @@ through the gardener it elected to speak for it.
 
 ### Goes by
 
-- [Bylaws § 2.1: A Member Garden in good standing](../membership/page.md),
+- [Bylaws § 2.1: A Member Garden in good
+  standing](../membership/member-garden-in-good-standing/page.md),
   for whether the Member Garden is in good standing
 
 ### Examples

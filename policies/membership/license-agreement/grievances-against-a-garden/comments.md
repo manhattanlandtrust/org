@@ -48,7 +48,8 @@ and given time to improve before anything is taken from it.
 
 1. MLT talks informally with the garden group’s chair or contact,
    in person or by phone, about what is wrong and how to put it right
-   - Goes by [Bylaws § 2.1: A Member Garden in good standing](../../../bylaws/members/membership/page.md)
+   - Goes by [Bylaws § 2.1: A Member Garden in
+     good standing](../../../bylaws/members/membership/member-garden-in-good-standing/page.md)
 2. The chair of the Garden Operations and Maintenance Committee
    sends the group a letter explaining the situation,
    and talks it through with them formally
