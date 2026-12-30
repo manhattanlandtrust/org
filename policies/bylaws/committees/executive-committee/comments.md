@@ -58,3 +58,24 @@ in what is the Board’s alone.
   amends a resolution of the Board that says it cannot be,
   or sends the Members something the Board has to act on first.
   The answer is no, because of (d).
+
+## A quorum of the Executive Committee
+
+### How it is read
+
+A meeting of the Executive Committee is quorate only if all of these are true:
+
+- (a) the number of Executive Committee members present is at least 3;
+- (b) the number of officers present is at least 2.
+
+### Examples
+
+- **Three members, two of them officers**: The number of Executive Committee
+  members present is 3 and the number of officers present is 2.
+  The answer is yes.
+- **Two members, both officers**: The number of Executive Committee members
+  present is 2 and the number of officers present is 2.
+  The answer is no, because of (a).
+- **Four members, one of them an officer**: The number of Executive Committee
+  members present is 4 and the number of officers present is 1.
+  The answer is no, because of (b).
