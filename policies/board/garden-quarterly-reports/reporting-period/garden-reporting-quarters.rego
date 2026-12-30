@@ -21,6 +21,11 @@
 #         label: "When each quarter’s report is due"
 #         type: "text"
 #         value: "August 30, November 30, February 28 and May 30"
+#       - id: "months"
+#         label: "The months in which a report is due"
+#         type: "months"
+#         value: ["february", "may", "august", "november"]
+#     standard: "finances.fairgarden.org/policies/report-dates"
 #     bindsFollowers: true
 package handbook.mlt.policies["garden-reporting-quarters"]
 
@@ -39,6 +44,8 @@ import rego.v1
 #   terms:
 #     - "starts"
 #     - "due"
+#     - "months"
+#   standard: "finances.fairgarden.org/policies/report-dates"
 #   binds_followers: true
 decision := {"statement": statement, "terms": terms}
 
@@ -56,4 +63,6 @@ terms := {
 	"starts": "May 1",
 	# When each quarter’s report is due
 	"due": "August 30, November 30, February 28 and May 30",
+	# The months in which a report is due
+	"months": ["february", "may", "august", "november"],
 }

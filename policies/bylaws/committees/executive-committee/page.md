@@ -3,7 +3,8 @@
 <!-- section: {
   id: "executive-committee",
   covers: "leading",
-  policy: "the-executive-committee-acts"
+  policy: "the-executive-committee-acts",
+  also: ["a-quorum-of-the-executive"]
 } -->
 
 In the absence of a quorum for the Board of Directors to meet
